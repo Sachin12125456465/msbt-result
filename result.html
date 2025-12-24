@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo to Video Full Screen</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-top {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-top img,
+    .video-top video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Full screen */
+      transition: opacity 1s ease; /* Fade animation */
+    }
+
+    #introVideo {
+      opacity: 0;
+      display: block;
+    }
+
+    #introImage.fade-out {
+      opacity: 0;
+    }
+
+    #introVideo.fade-in {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="video-top">
+    <!-- PHOTO -->
+    <img id="introImage" src="WhatsApp Image 2025-12-24 at 2.14.20 PM.jpeg" alt="Intro Photo">
+
+    <!-- VIDEO -->
+    <video id="introVideo" src="WhatsApp Video 2025-12-24 at 2.14.33 PM.mp4" playsinline controls></video>
+  </div>
+
+  <script>
+    setTimeout(function () {
+      var photo = document.getElementById("introImage");
+      var video = document.getElementById("introVideo");
+
+      // Fade animation
+      photo.classList.add("fade-out");
+      video.classList.add("fade-in");
+      
+      // Audio चालू
+      video.muted = false;
+      video.play();
+
+      // Photo hide after fade
+      setTimeout(function() {
+        photo.style.display = "none";
+      }, 1000); // Fade duration = 1s
+    }, 4000); // Photo 4 seconds show
+  </script>
+
+</body>
+</html>

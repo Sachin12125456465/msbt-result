@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSBTE Diploma Result – </title>
+
+<style>
+body{
+    margin:0;
+    font-family:Calibri, Arial;
+    background:#f2f2f2;
+}
+.header{
+    background:#294a70;
+    color:#fff;
+    padding:12px;
+    text-align:center;
+}
+.header img{
+    width:85px;
+}
+.container{
+    max-width:900px;
+    margin:25px auto;
+    background:#FFFFDF;
+    padding:25px;
+    border-radius:6px;
+}
+.row{
+    display:flex;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+}
+label{
+    width:45%;
+    font-weight:bold;
+    text-decoration:underline;
+}
+select,input{
+    width:55%;
+    padding:7px;
+}
+.btn{
+    background:#fff7cc;
+    border:2px solid orange;
+    padding:8px 20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.btn:hover{
+    background:#ffe08a;
+}
+.center{
+    text-align:right;
+}
+@media(max-width:600px){
+    label,select,input{width:100%;}
+    .center{text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="https://econtent.msbte.edu.in/curriculum_search/msbte_new_logo.jpg">
+    <h2>Maharashtra State Board of Technical Education</h2>
+</div>
+
+<div class="container">
+    <div class="row">
+        <label>Select Enrollment No. or Seat No.</label>
+        <select>
+            <option>Seat No</option>
+            <option>Enrollment No</option>
+        </select>
+    </div>
+
+    <div class="row">
+        <label>Enter Enrollment / Seat No.</label>
+        <input type="text" placeholder="Example: 123456">
+    </div>
+
+    <div class="row">
+        <label>Captcha</label>
+        <input type="text" value="AB12X" readonly>
+    </div>
+
+    <div class="row">
+        <label>Type Above Captcha</label>
+        <input type="text">
+    </div>
+
+    <div class="center">
+        <!-- DEMO BUTTON -->
+        <button class="btn" onclick="openResult()">Show Result</button>
+    </div>
+</div>
+
+<script>
+function openResult(){
+    window.location.href="result.html";
+}
+</script>
+
+</body>
+</html>
